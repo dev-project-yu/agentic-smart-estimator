@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트 견적 · 견적 작성</title>
+<style>
+  :root{
+    --navy:#0f1f3d; --navy2:#16294f; --ink:#1b2333; --muted:#6b7588; --line:#e3e7ee; --bg:#f4f6fa;
+    --blue:#2457c5; --blue-50:#eef3fd; --green:#13805b; --green-50:#e9f6f0; --amber:#b7791f; --amber-50:#fdf5e6;
+    --red:#c0392b; --red-50:#fdecea; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+  .side{background:var(--navy);color:#c9d3e6;display:flex;flex-direction:column;padding:18px 14px}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 24px;color:#fff;font-weight:700;font-size:16px}
+  .brand .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#3b74e6,#1d4bb0);display:grid;place-items:center;font-size:14px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#c9d3e6;text-decoration:none;cursor:pointer;margin-bottom:3px}
+  .nav a:hover{background:var(--navy2)}
+  .nav a.on{background:#24407a;color:#fff;font-weight:600}
+  .nav svg{width:17px;height:17px;flex:none}
+  .main{display:flex;flex-direction:column;min-width:0}
+  .top{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 28px}
+  .top .sp{flex:1}
+  .demo-badge{font-size:11.5px;font-weight:700;color:var(--amber);background:var(--amber-50);border:1px solid #f1dcb0;border-radius:20px;padding:3px 10px}
+  .user{display:flex;align-items:center;gap:9px;font-weight:600}
+  .avatar{width:32px;height:32px;border-radius:50%;background:#dfe7f8;color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:12px}
+  .page{padding:24px 28px 40px;max-width:1440px;width:100%;margin:0 auto}
+  .head{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+  .head h1{font-size:22px;margin:0}
+  .head .actions{margin-left:auto;display:flex;gap:8px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .btn:hover{border-color:#c5cddb}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:#1d49a8}
+  .btn.block{width:100%;padding:12px;margin-top:18px}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+  .stack{display:flex;flex-direction:column;gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .card .desc{margin:0 0 14px;color:var(--muted);font-size:12.5px}
+  label.f{display:block;font-size:12.5px;font-weight:600;color:#3d4659;margin:14px 0 6px}
+  label.f:first-of-type{margin-top:6px}
+  .in{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;outline:none}
+  .in:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,87,197,.12)}
+  textarea.in{resize:vertical;min-height:88px}
+  .mods{display:flex;flex-direction:column;gap:7px}
+  .mod{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer}
+  .mod:hover{border-color:#c5cddb}
+  .mod.on{border-color:#9db6ea;background:#f5f8fe}
+  .mod input{accent-color:var(--blue)}
+  .range{display:flex;align-items:center;gap:12px}
+  .range input{flex:1;accent-color:var(--blue)}
+  .range b{min-width:48px;text-align:right;font-size:15px}
+  /* summary */
+  .summary{background:linear-gradient(135deg,var(--navy),#1d3b78);color:#fff;border-radius:var(--radius);padding:24px 26px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:20px;align-items:center}
+  .summary .l{color:#b9c7e4;font-size:12.5px;font-weight:600}
+  .summary .total{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .summary .v{font-size:22px;font-weight:700}
+  .summary .s{color:#b9c7e4;font-size:12px}
+  .summary .cell{border-left:1px solid rgba(255,255,255,.15);padding-left:20px}
+  .verdict{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;margin-top:4px}
+  .verdict.ok{background:#d9f2e6;color:var(--green)} .verdict.warn{background:#fde3df;color:var(--red)}
+  .say{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:14px 18px;font-size:14.5px}
+  .say b{color:var(--blue)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  /* donut */
+  .donut-wrap{display:flex;align-items:center;gap:22px}
+  .legend{flex:1;display:flex;flex-direction:column;gap:9px}
+  .legend div{display:flex;align-items:center;gap:8px;font-size:13px}
+  .legend i{width:11px;height:11px;border-radius:3px;flex:none}
+  .legend small{color:var(--muted);font-size:11.5px}
+  .legend span{margin-left:auto;font-weight:700}
+  /* table */
+  table{width:100%;border-collapse:collapse}
+  th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+  td{padding:10px 8px;border-bottom:1px solid #eef1f5;font-size:13px}
+  td.r,th.r{text-align:right}
+  td small{color:var(--muted);display:block;font-size:11.5px}
+  tfoot td{font-weight:800;border-bottom:0}
+  /* schedule */
+  .gantt{display:grid;gap:8px}
+  .g-row{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;font-size:13px}
+  .g-track{position:relative;height:22px;background:repeating-linear-gradient(90deg,#f1f3f7 0,#f1f3f7 1px,transparent 1px,transparent var(--col));border-radius:4px}
+  .g-bar{position:absolute;top:4px;height:14px;border-radius:4px}
+  .g-head{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+  .g-months{display:flex}
+  .g-months span{flex:1;text-align:center}
+  /* past */
+  .past{display:flex;flex-direction:column;gap:9px}
+  .past-item{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+  .past-item b{font-size:13.5px}
+  .past-item .meta{color:var(--muted);font-size:12px}
+  .past-item .amt{font-weight:700;color:var(--blue);white-space:nowrap}
+  .note{display:flex;gap:9px;padding:8px 0;font-size:13px}
+  .note i{width:7px;height:7px;border-radius:50%;flex:none;margin-top:7px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot-note{color:var(--muted);font-size:12px;margin-top:20px;text-align:center}
+  @media print{.side,.top,.head .actions,.grid>.stack:first-child{display:none}.app,.grid{display:block}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mark">₩</div>스마트 견적</div>
+    <nav class="nav">
+      <a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>견적 작성</a>
+      <a data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>견적 목록</a>
+      <a data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg>과거 프로젝트</a>
+      <a data-demo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="sp"></div>
+      <span class="demo-badge">DEMO · 가상 데이터</span>
+      <div class="user"><div class="avatar">김</div>김지훈</div>
+    </header>
+
+    <div class="page">
+      <div class="head">
+        <h1 id="ttl">PI 디지털 업무혁신</h1>
+        <div class="actions">
+          <button class="btn" data-demo>저장</button>
+          <button class="btn primary" id="pdfBtn">견적서 PDF 받기</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- LEFT: 입력 -->
+        <div class="stack">
+          <div class="card">
+            <h3>① 어떤 프로젝트인가요?</h3>
+            <label class="f">고객사</label><input class="in" id="org" value="한빛대학교 (가상)">
+            <label class="f">프로젝트명</label><input class="in" id="pname" value="PI 디지털 업무혁신">
+            <label class="f">요청 내용</label>
+            <textarea class="in" id="req">교무 행정, 관리자 승인, 학생 서비스 프로세스를 통합하고, 기존 시스템과 연결하여 승인 시간을 줄이고 운영 효율성을 높이고 싶습니다.</textarea>
+          </div>
+
+          <div class="card">
+            <h3>② 필요한 작업을 고르세요</h3>
+            <div class="mods" id="mods"></div>
+          </div>
+
+          <div class="card">
+            <h3>③ 희망 기간</h3>
+            <div class="range"><input type="range" min="1" max="12" value="3" id="dur"><b id="durV">3개월</b></div>
+            <button class="btn primary block" id="calc">견적 계산하기</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: 결과 -->
+        <div class="stack">
+          <div class="summary">
+            <div><div class="l">예상 견적 (VAT 별도)</div><div class="total" id="kTotal"></div><div class="s" id="kTotalS"></div></div>
+            <div class="cell"><div class="l">기간</div><div class="v" id="kDur"></div></div>
+            <div class="cell"><div class="l">투입 인원</div><div class="v" id="kPpl"></div></div>
+            <div class="cell"><div class="l">일정 판단</div><div id="kFeas"></div></div>
+          </div>
+
+          <div class="say" id="say"></div>
+
+          <div class="two">
+            <div class="card">
+              <h3>비용은 이렇게 구성됩니다</h3>
+              <p class="desc">총액을 항목별로 나눈 비율입니다.</p>
+              <div class="donut-wrap"><svg id="donut" width="140" height="140" viewBox="0 0 42 42"></svg><div class="legend" id="legend"></div></div>
+            </div>
+            <div class="card">
+              <h3>투입 인력</h3>
+              <p class="desc">역할별 인원과 비용입니다.</p>
+              <table><thead><tr><th>역할</th><th class="r">인원</th><th class="r">금액</th></tr></thead><tbody id="roles"></tbody><tfoot id="rolesFoot"></tfoot></table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>진행 일정</h3>
+            <p class="desc">기간에 맞춰 자동으로 만든 일정 초안입니다.</p>
+            <div class="g-head"><span></span><div class="g-months" id="gMonths"></div></div>
+            <div class="gantt" id="gantt"></div>
+          </div>
+
+          <div class="two">
+            <div class="card">
+              <h3>비슷한 과거 프로젝트</h3>
+              <p class="desc">이번 견적은 아래 실적을 참고해 계산했습니다.</p>
+              <div class="past" id="past"></div>
+            </div>
+            <div class="card">
+              <h3>확인해 주세요</h3>
+              <p class="desc">계약 전에 함께 정하면 좋은 사항입니다.</p>
+              <div id="notes"></div>
+            </div>
+          </div>
+          <div class="foot-note">포트폴리오용 데모 화면입니다. 기관명·금액·과거 프로젝트는 모두 가상 데이터입니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// 계산 로직은 pricing_engine.py 와 동일 (단가 기준 1.0, 목표 이익률 18%)
+const MODULES = [
+  {id:"academic_regulation", name:"교무 행정 업무 개선", wl:4, roles:["PM","BA","Developer","QA"]},
+  {id:"admin_approval", name:"결재 · 승인 절차 개선", wl:5, roles:["PM","BA","Developer","QA"]},
+  {id:"student_service", name:"학생 서비스 개선", wl:4, roles:["BA","Developer","UX","QA"]},
+  {id:"finance_process", name:"재무 업무 개선", wl:3, roles:["PM","BA","Developer","QA"]},
+  {id:"system_integration", name:"기존 시스템과 연결", wl:6, roles:["PM","Developer","QA","Data"]},
+  {id:"data_analytics", name:"성과 현황 대시보드", wl:3, roles:["Data","BA","PM"]},
+];
+const ROLE_ORDER = ["PM","BA","Developer","QA","UX","Data"];
+const ROLE_KO = {PM:"프로젝트 관리자",BA:"업무 분석가",Developer:"개발자",QA:"테스트 담당",UX:"화면 디자이너",Data:"데이터 분석가"};
+const ROLE_COST = {PM:12000000,BA:9500000,Developer:9000000,QA:7000000,UX:8000000,Data:9000000};
+const ROLE_W = {PM:.18,BA:.22,Developer:.32,QA:.16,UX:.07,Data:.05};
+const MARGIN = .18;
+const PAST = [
+  {name:"학생 서비스 디지털 전환", org:"가상 A대학교", m:3, cost:320000000, ids:["student_service","system_integration","data_analytics"]},
+  {name:"행정 승인 절차 재설계", org:"가상 B대학교", m:6, cost:410000000, ids:["admin_approval","system_integration","data_analytics"]},
+  {name:"학사 운영 최적화", org:"가상 C대학교", m:4, cost:350000000, ids:["academic_regulation","student_service","data_analytics"]},
+];
+const won = v => Math.round(v).toLocaleString("ko-KR") + "원";
+const eok = v => (v/1e8).toFixed(1) + "억 원";
+const $ = id => document.getElementById(id);
+let selected = new Set(["academic_regulation","admin_approval","student_service"]);
+
+function renderMods(){
+  $("mods").innerHTML = MODULES.map(m => `<label class="mod ${selected.has(m.id)?"on":""}"><input type="checkbox" data-id="${m.id}" ${selected.has(m.id)?"checked":""}>${m.name}</label>`).join("");
+  $("mods").querySelectorAll("input").forEach(cb => cb.onchange = () => { cb.checked ? selected.add(cb.dataset.id) : selected.delete(cb.dataset.id); if(!selected.size){selected.add(cb.dataset.id);} renderMods(); calc(); });
+}
+const schedF = m => m<=1?1.55:m==2?1.35:m==3?1.0:(m==4||m==5)?.92:m==6?.85:m==7?.78:m==12?.70:m>7?.75:1;
+const util = m => m<=2?.60:m<=6?.72:.75;
+function complexity(req, n){
+  let c = n>=4?1.35:n>=2?1.18:1.0;
+  if(/시스템|통합|연결|연계/.test(req)) c+=.15;
+  if(/데이터|분석|대시보드/.test(req)) c+=.10;
+  return Math.round(c*100)/100;
+}
+
+function calc(){
+  const m = +$("dur").value;
+  $("durV").textContent = m + "개월";
+  $("ttl").textContent = $("pname").value || "새 견적";
+  const mods = MODULES.filter(x => selected.has(x.id));
+  const req = $("req").value;
+  const cx = complexity(req, mods.length);
+  const base = mods.reduce((s,x)=>s+x.wl,0);
+  const bill = Math.round(Math.round(base*cx*10)/10*schedF(m)*10)/10;
+  const u = util(m);
+  const people = Math.max(1, Math.ceil(bill/Math.max(m*u,1)*1.02));
+  const roles = ROLE_ORDER.filter(r => mods.some(x=>x.roles.includes(r)));
+  const norm = roles.reduce((s,r)=>s+ROLE_W[r],0);
+  const heads = {}; roles.forEach(r => heads[r] = Math.max(1, Math.round(people*ROLE_W[r]/norm)));
+  let tot = Object.values(heads).reduce((a,b)=>a+b,0);
+  while(tot<people){ for(const r of roles){ if(tot>=people)break; heads[r]++; tot++; } }
+  while(tot>people){ let ch=false; for(const r of [...roles].reverse()){ if(tot<=people)break; if(heads[r]>1){heads[r]--;tot--;ch=true;} } if(!ch)break; }
+  const team = Object.values(heads).reduce((a,b)=>a+b,0);
+  let labor=0; const rows = roles.map(r => { const amt = heads[r]*ROLE_COST[r]*m; labor+=amt; return {r, n:heads[r], amt}; });
+  let feas = team*m*u >= bill*1.02;
+  if(m<=2 && team>=15) feas=false;
+  if(m>=7 && team>=25) feas=false;
+  let mg=.12, rr = m<=2?.18:m<=6?.08:.06, pr=MARGIN;
+  if(!feas){ mg=.14; rr=.22; pr=Math.max(MARGIN,.20); }
+  const mgmt=labor*mg, risk=labor*rr, sub=labor+mgmt+risk, profit=sub*pr, total=sub+profit;
+
+  $("kTotal").textContent = eok(total);
+  $("kTotalS").textContent = won(total);
+  $("kDur").textContent = m + "개월";
+  $("kPpl").textContent = team + "명";
+  $("kFeas").innerHTML = feas ? `<span class="verdict ok">무리 없음</span>` : `<span class="verdict warn">일정이 빠듯함</span>`;
+  $("say").innerHTML = feas
+    ? `<b>${m}개월</b> 동안 <b>${team}명</b>이 투입되어 진행하며, 예상 비용은 <b>약 ${eok(total)}</b>입니다.`
+    : `<b>${m}개월</b>은 작업량에 비해 짧습니다. 기간을 늘리거나 작업 범위를 줄이면 비용이 내려갑니다. (현재 예상 <b>약 ${eok(total)}</b>)`;
+
+  const parts = [["인건비","",labor,"#2457c5"],["관리비","",mgmt,"#5b8def"],["예비비","일정 지연 대비",risk,"#f0a43a"],["이윤","",profit,"#13805b"]];
+  let off = 25, svg = `<circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef1f5" stroke-width="5"/>`;
+  parts.forEach(([,,v,c]) => { const p = v/total*100; svg += `<circle cx="21" cy="21" r="15.9" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"/>`; off -= p; });
+  svg += `<text x="21" y="23.2" text-anchor="middle" font-size="5" font-weight="800" fill="#1b2333">${(total/1e8).toFixed(1)}억</text>`;
+  $("donut").innerHTML = svg;
+  $("legend").innerHTML = parts.map(([n,s,v,c]) => `<div><i style="background:${c}"></i>${n}${s?` <small>(${s})</small>`:""}<span>${Math.round(v/total*100)}%</span></div>`).join("");
+
+  $("roles").innerHTML = rows.map(x => `<tr><td>${ROLE_KO[x.r]}</td><td class="r">${x.n}명</td><td class="r">${won(x.amt)}</td></tr>`).join("");
+  $("rolesFoot").innerHTML = `<tr><td>인건비 합계</td><td class="r">${team}명</td><td class="r">${won(labor)}</td></tr>`;
+
+  $("gMonths").innerHTML = Array.from({length:m},(_,i)=>`<span>${i+1}개월</span>`).join("");
+  const phases = [["현황 파악",0,.2,"#5b8def"],["설계",.15,.4,"#2457c5"],["개발",.35,.8,"#1d3b78"],["테스트",.7,.92,"#f0a43a"],["교육 · 오픈",.88,1,"#13805b"]];
+  $("gantt").innerHTML = phases.map(([n,s,e,c]) => `<div class="g-row"><span>${n}</span><div class="g-track" style="--col:${100/m}%"><div class="g-bar" style="left:${s*100}%;width:${(e-s)*100}%;background:${c}"></div></div></div>`).join("");
+
+  const sims = PAST.map(p => ({...p, s: p.ids.filter(i=>selected.has(i)).length})).sort((a,b)=>b.s-a.s);
+  $("past").innerHTML = sims.map(p => `<div class="past-item"><div><b>${p.name}</b><div class="meta">${p.org} · ${p.m}개월</div></div><div class="amt">${eok(p.cost)}</div></div>`).join("");
+
+  const nt = [];
+  if(!feas || m<=2) nt.push(["#c0392b","기간이 짧으면 인원이 늘어 비용이 올라갑니다."]);
+  if(selected.has("system_integration") || /시스템|연결|통합/.test(req)) nt.push(["#b7791f","기존 시스템 연결 방식은 착수 전에 확인이 필요합니다."]);
+  nt.push(["#b7791f","담당 부서 인터뷰 일정을 미리 잡아 주세요."]);
+  nt.push(["#13805b","검수 기준은 착수 시 함께 정합니다."]);
+  $("notes").innerHTML = nt.map(([c,t]) => `<div class="note"><i style="background:${c}"></i><span>${t}</span></div>`).join("");
+}
+
+$("dur").addEventListener("input", calc);
+$("pname").addEventListener("input", calc);
+$("calc").onclick = () => { calc(); toast("견적을 다시 계산했습니다."); };
+$("pdfBtn").onclick = () => window.print();
+document.querySelectorAll("[data-demo]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); toast("데모 화면입니다. 실제 구축 시 연동되는 기능입니다."); }));
+let tt; function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2200); }
+renderMods(); calc();
+</script>
+</body>
+</html>

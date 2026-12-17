@@ -79,12 +79,12 @@ def render_markdown_quote(quote: dict, analysis: dict) -> str:
     return "\n".join(lines)
 
 
-st.title("인스파이어파트너스 · PI Agentic 스마트 견적서")
+st.title("PI Agentic 스마트 견적서")
 st.caption("Synthetic / Mock Data 기반 데모. 실제 대학 프로젝트 정보가 아닌 시뮬레이션 데이터로 운영됩니다.")
 
 with st.sidebar:
     st.subheader("프로젝트 설정")
-    university_name = st.text_input("대학명", value="서울대학교")
+    university_name = st.text_input("대학명", value="한빛대학교 (가상)")
     project_name = st.text_input("프로젝트명", value="PI 디지털 업무혁신")
     requirement_text = st.text_area(
         "프로젝트 요구사항",
@@ -95,19 +95,10 @@ with st.sidebar:
         height=200,
     )
     module_names = [item["name"] for item in semantic_layer.get_project_modules()]
-    module_display_names = {
-        "教务管理流程优化": "교무 행정 프로세스 최적화",
-        "行政审批流程优化": "관리자 승인 프로세스 최적화",
-        "学生服务流程优化": "학생 서비스 프로세스 최적화",
-        "现有系统集成": "기존 시스템 통합",
-        "绩效分析与仪表板": "성과 분석 및 대시보드",
-        "流程培训与知识转移": "프로세스 교육 및 지식 전이",
-    }
     selected_modules = st.multiselect(
         "기능 모듈 선택",
         module_names,
-        default=["教务管理流程优化", "行政审批流程优化", "学生服务流程优化"],
-        format_func=lambda value: module_display_names.get(value, value),
+        default=["교무 행정 프로세스 최적화", "관리자 승인 프로세스 최적화", "학생 서비스 프로세스 최적화"],
     )
     duration_months = st.number_input("프로젝트 기간(개월)", min_value=1, max_value=12, value=3, step=1)
     generate = st.button("견적 생성", type="primary")

@@ -13,7 +13,7 @@ class TestPricingEngine(unittest.TestCase):
             project_name="Demo Project",
             university_name="Sample University",
             requirement_summary="Need automation",
-            selected_modules=["教务管理流程优化", "行政审批流程优化", "学生服务流程优化"],
+            selected_modules=["교무 행정 프로세스 최적화", "관리자 승인 프로세스 최적화", "학생 서비스 프로세스 최적화"],
             duration_months=1,
             analysis=analysis,
         )
@@ -21,7 +21,7 @@ class TestPricingEngine(unittest.TestCase):
             project_name="Demo Project",
             university_name="Sample University",
             requirement_summary="Need automation",
-            selected_modules=["教务管理流程优化", "行政审批流程优化", "学生服务流程优化"],
+            selected_modules=["교무 행정 프로세스 최적화", "관리자 승인 프로세스 최적화", "학생 서비스 프로세스 최적화"],
             duration_months=3,
             analysis=analysis,
         )
@@ -36,7 +36,7 @@ class TestPricingEngine(unittest.TestCase):
             project_name="Repeated",
             university_name="University A",
             requirement_summary="repeat test",
-            selected_modules=["教务管理流程优化", "现有系统集成"],
+            selected_modules=["교무 행정 프로세스 최적화", "기존 시스템 통합"],
             duration_months=2,
             analysis=analysis,
         )
@@ -44,7 +44,7 @@ class TestPricingEngine(unittest.TestCase):
             project_name="Repeated",
             university_name="University A",
             requirement_summary="repeat test",
-            selected_modules=["教务管理流程优化", "现有系统集成"],
+            selected_modules=["교무 행정 프로세스 최적화", "기존 시스템 통합"],
             duration_months=2,
             analysis=analysis,
         )
@@ -58,7 +58,7 @@ class TestPricingEngine(unittest.TestCase):
             project_name="Capacity Test",
             university_name="Test University",
             requirement_summary="cover workload test",
-            selected_modules=["教务管理流程优化", "行政审批流程优化", "学生服务流程优化"],
+            selected_modules=["교무 행정 프로세스 최적화", "관리자 승인 프로세스 최적화", "학생 서비스 프로세스 최적화"],
             duration_months=7,
             analysis=analysis,
         )
@@ -76,7 +76,7 @@ class TestPricingEngine(unittest.TestCase):
             project_name="Short Schedule Test",
             university_name="Test University",
             requirement_summary="tight schedule",
-            selected_modules=["教务管理流程优化", "行政审批流程优化", "学生服务流程优化"],
+            selected_modules=["교무 행정 프로세스 최적화", "관리자 승인 프로세스 최적화", "학생 서비스 프로세스 최적화"],
             duration_months=2,
             analysis=analysis,
         )

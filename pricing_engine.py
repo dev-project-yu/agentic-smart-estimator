@@ -54,9 +54,9 @@ class PricingEngine:
         utilization = self._utilization_rate(duration_months)
         team_capacity_pm = team_total_people * duration_months * utilization
         feasible = team_capacity_pm >= total_billable_pm * 1.02
-        if duration_months <= 2 and team_total_people >= 35:
+        if duration_months <= 2 and team_total_people >= 15:
             feasible = False
-        if duration_months >= 7 and team_total_people >= 60:
+        if duration_months >= 7 and team_total_people >= 25:
             feasible = False
         if feasible:
             if duration_months <= 2:
@@ -122,12 +122,17 @@ class PricingEngine:
                     team_heads[role] += 1
                     current_total += 1
             while current_total > total_people:
+                reduced = False
                 for role in reversed(required_roles):
                     if current_total <= total_people:
                         break
                     if team_heads[role] > 1:
                         team_heads[role] -= 1
                         current_total -= 1
+                        reduced = True
+                if not reduced:
+                    # 역할마다 최소 1명은 유지해야 하므로 더 줄일 수 없음
+                    break
 
         labor_cost = 0
         cost_breakdown = []

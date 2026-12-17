@@ -4,11 +4,35 @@
     "note": "Monthly costs are representative market assumptions for demonstration."
   },
   "roles": [
-    {"role": "PM", "monthly_cost_krw": 18000000, "focus": "项目管理、规划、跨部门协调"},
-    {"role": "BA", "monthly_cost_krw": 12000000, "focus": "业务分析、流程梳理、需求管理"},
-    {"role": "Developer", "monthly_cost_krw": 11000000, "focus": "系统开发、接口集成、流程改造"},
-    {"role": "QA", "monthly_cost_krw": 8500000, "focus": "测试、验收、风险控制"},
-    {"role": "UX", "monthly_cost_krw": 9500000, "focus": "服务设计、用户旅程、界面优化"},
-    {"role": "Data", "monthly_cost_krw": 10500000, "focus": "数据分析、指标管理、报告设计"}
+    {
+      "role": "PM",
+      "monthly_cost_krw": 12000000,
+      "focus": "프로젝트 관리·계획·부서 간 조율"
+    },
+    {
+      "role": "BA",
+      "monthly_cost_krw": 9500000,
+      "focus": "업무 분석·프로세스 정리·요구사항 관리"
+    },
+    {
+      "role": "Developer",
+      "monthly_cost_krw": 9000000,
+      "focus": "시스템 개발·인터페이스 연계·프로세스 구현"
+    },
+    {
+      "role": "QA",
+      "monthly_cost_krw": 7000000,
+      "focus": "테스트·검수·리스크 관리"
+    },
+    {
+      "role": "UX",
+      "monthly_cost_krw": 8000000,
+      "focus": "서비스 디자인·사용자 여정·화면 개선"
+    },
+    {
+      "role": "Data",
+      "monthly_cost_krw": 9000000,
+      "focus": "데이터 분석·지표 관리·보고서 설계"
+    }
   ]
 }
