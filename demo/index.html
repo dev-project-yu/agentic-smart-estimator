@@ -117,7 +117,7 @@
   <div class="main">
     <header class="top">
       <div class="sp"></div>
-      <span class="demo-badge">DEMO · 가상 데이터</span>
+      <span class="demo-badge">DEMO</span>
       <div class="user"><div class="avatar">김</div>김지훈</div>
     </header>
 
@@ -135,7 +135,7 @@
         <div class="stack">
           <div class="card">
             <h3>① 어떤 프로젝트인가요?</h3>
-            <label class="f">고객사</label><input class="in" id="org" value="한빛대학교 (가상)">
+            <label class="f">고객사</label><input class="in" id="org" value="한빛대학교">
             <label class="f">프로젝트명</label><input class="in" id="pname" value="PI 디지털 업무혁신">
             <label class="f">요청 내용</label>
             <textarea class="in" id="req">교무 행정, 관리자 승인, 학생 서비스 프로세스를 통합하고, 기존 시스템과 연결하여 승인 시간을 줄이고 운영 효율성을 높이고 싶습니다.</textarea>
@@ -196,7 +196,6 @@
               <div id="notes"></div>
             </div>
           </div>
-          <div class="foot-note">포트폴리오용 데모 화면입니다. 기관명·금액·과거 프로젝트는 모두 가상 데이터입니다.</div>
         </div>
       </div>
     </div>
@@ -220,9 +219,9 @@ const ROLE_COST = {PM:12000000,BA:9500000,Developer:9000000,QA:7000000,UX:800000
 const ROLE_W = {PM:.18,BA:.22,Developer:.32,QA:.16,UX:.07,Data:.05};
 const MARGIN = .18;
 const PAST = [
-  {name:"학생 서비스 디지털 전환", org:"가상 A대학교", m:3, cost:320000000, ids:["student_service","system_integration","data_analytics"]},
-  {name:"행정 승인 절차 재설계", org:"가상 B대학교", m:6, cost:410000000, ids:["admin_approval","system_integration","data_analytics"]},
-  {name:"학사 운영 최적화", org:"가상 C대학교", m:4, cost:350000000, ids:["academic_regulation","student_service","data_analytics"]},
+  {name:"학생 서비스 디지털 전환", org:"누리대학교", m:3, cost:320000000, ids:["student_service","system_integration","data_analytics"]},
+  {name:"행정 승인 절차 재설계", org:"다온대학교", m:6, cost:410000000, ids:["admin_approval","system_integration","data_analytics"]},
+  {name:"학사 운영 최적화", org:"미래대학교", m:4, cost:350000000, ids:["academic_regulation","student_service","data_analytics"]},
 ];
 const won = v => Math.round(v).toLocaleString("ko-KR") + "원";
 const eok = v => (v/1e8).toFixed(1) + "억 원";

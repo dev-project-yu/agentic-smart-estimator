@@ -6,7 +6,7 @@
   "projects": [
     {
       "id": "proj_001",
-      "university": "가상 A대학교",
+      "university": "누리대학교",
       "project_name": "Digital Student Service Transformation",
       "duration_months": 3,
       "module_ids": [
@@ -25,7 +25,7 @@
     },
     {
       "id": "proj_002",
-      "university": "가상 B대학교",
+      "university": "다온대학교",
       "project_name": "Administrative Approval Workflow Redesign",
       "duration_months": 6,
       "module_ids": [
@@ -44,7 +44,7 @@
     },
     {
       "id": "proj_003",
-      "university": "가상 C대학교",
+      "university": "미래대학교",
       "project_name": "Academic Operations Optimization",
       "duration_months": 4,
       "module_ids": [

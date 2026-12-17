@@ -80,11 +80,10 @@ def render_markdown_quote(quote: dict, analysis: dict) -> str:
 
 
 st.title("PI Agentic 스마트 견적서")
-st.caption("Synthetic / Mock Data 기반 데모. 실제 대학 프로젝트 정보가 아닌 시뮬레이션 데이터로 운영됩니다.")
 
 with st.sidebar:
     st.subheader("프로젝트 설정")
-    university_name = st.text_input("대학명", value="한빛대학교 (가상)")
+    university_name = st.text_input("대학명", value="한빛대학교")
     project_name = st.text_input("프로젝트명", value="PI 디지털 업무혁신")
     requirement_text = st.text_area(
         "프로젝트 요구사항",
